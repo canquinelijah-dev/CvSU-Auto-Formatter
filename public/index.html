@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1b1b">
+<title>CvSU Auto Formatter</title>
+<meta name="description" content="Pick a CvSU-ready template, upload your paper, and download it formatted as a Word file.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="effects.js"></script>
+</head>
+<body id="top">
+<div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+<div class="spot" aria-hidden="true"></div>
+<a class="skip" href="#formatter">Skip to the formatter</a>
+<div class="gold-bar"></div>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="CvSU Auto Formatter, back to top">
+    <img src="assets/cvsu-logo.png" alt="" width="46" height="40">
+    <span>CvSU Auto Formatter<small>Templates for academic papers</small></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#top" data-nav="top">Home</a>
+    <a href="#how" data-nav="how">How it works</a>
+    <a href="#formatter" data-nav="formatter">Format a paper</a>
+    <a href="#privacy" data-nav="privacy">Privacy</a>
+    <a class="ext" href="https://cvsu.edu.ph" target="_blank" rel="noopener noreferrer">CvSU site</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="rise">
+      <span class="eyebrow">Cavite State University &middot; Indang</span>
+      <h1>Format your paper the <em>CvSU</em> way.</h1>
+      <p class="lead">Choose a template, upload your manuscript, and download a clean Word file with the CvSU header, proper margins, spacing and references. No more fighting with Word before a deadline.</p>
+      <div class="cta">
+        <a class="btn primary" href="#formatter">Start formatting</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <div class="stats" aria-label="Highlights">
+        <span class="stat"><span id="statTemplates">28</span> templates</span>
+        <span class="stat">8 paper types</span>
+        <span class="stat">DOCX &middot; PDF &middot; TXT &middot; MD &middot; ODT</span>
+        <span class="stat">Erased after 2 hours</span>
+      </div>
+    </div>
+    <div class="seal" aria-hidden="true"><img src="assets/cvsu-logo.png" alt="" width="360" height="316"></div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2 class="reveal">How it works</h2>
+      <p class="lead reveal">Three steps, about a minute. You stay in control: every setting a template fills in can still be changed.</p>
+      <div class="cards3">
+        <article class="info reveal"><span class="badge">1</span><h3>Pick a type and template</h3><p>Thesis, research paper, capstone, case study, lab report and more. Each type has 3 to 5 ready-made formats such as APA, MLA, IEEE or the CvSU manuscript style.</p></article>
+        <article class="info reveal"><span class="badge">2</span><h3>Upload and preview</h3><p>Drop in a DOCX, PDF, TXT, MD or ODT file. The preview shows your own text on real pages, with a Before and After view you can zoom.</p></article>
+        <article class="info reveal"><span class="badge">3</span><h3>Download your Word file</h3><p>Get a .docx with the CvSU header, an optional cover page, page numbers and hanging-indent references. Then check it once before you submit.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="formatter">
+    <div class="wrap">
+      <h2 class="reveal">Format a paper</h2>
+      <p class="lead reveal">Work from top to bottom. The preview on the side updates as you go.</p>
+      <div class="layout">
+        <form id="formatterForm" class="tool" novalidate autocomplete="off">
+
+          <!-- STEP 1 -->
+          <fieldset class="step" id="step1">
+            <legend><span class="num">1</span> What are you formatting?</legend>
+            <div id="typeGrid" class="type-grid" role="radiogroup" aria-label="Document type"></div>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset class="step" id="step2">
+            <legend><span class="num">2</span> Pick a template</legend>
+            <p id="tplHint" class="hint">Choose a document type first. Each template fills in every formatting option for you.</p>
+            <div id="tplGrid" class="tpl-grid" role="radiogroup" aria-label="Template"></div>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset class="step" id="step3">
+            <legend><span class="num">3</span> Upload your paper</legend>
+            <label class="drop" id="drop" for="docx">
+              <input type="file" id="docx" class="sr-only">
+              <svg class="drop-ic" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <span class="drop-main"><strong>Choose a file</strong> or drag it here</span>
+              <span class="drop-sub" id="typesHint">Accepted: .docx, .pdf, .txt, .md, .odt. The result is always a Word (.docx) file.</span>
+            </label>
+            <p id="fileInfo" class="file-info" aria-live="polite">No file selected.</p>
+            <p class="note">PDF, text and ODT files are converted to Word first. Your text is kept; images, tables and complex layouts are not.</p>
+          </fieldset>
+
+          <!-- STEP 4 -->
+          <fieldset class="step" id="step4">
+            <legend><span class="num">4</span> About your paper <span class="opt-tag">optional</span></legend>
+            <div class="grid2">
+              <label class="field">College
+                <select id="college"><option value="">Select college</option></select>
+              </label>
+              <label class="field">Degree program / course
+                <input type="text" id="course" maxlength="80" placeholder="e.g. BSIT 3-1">
+              </label>
+              <label class="field">Subject
+                <input type="text" id="subject" maxlength="80" placeholder="e.g. Methods of Research">
+              </label>
+              <label class="field">Year level &amp; section
+                <input type="text" id="section" maxlength="40" placeholder="e.g. 3rd Year, Section 1">
+              </label>
+              <label class="field wide">Paper title
+                <input type="text" id="paperTitle" maxlength="120" placeholder="Your title as it should appear on the cover">
+              </label>
+              <label class="field">Student name
+                <input type="text" id="studentName" maxlength="80" placeholder="Last name, First name M.I.">
+              </label>
+              <label class="field">Student number
+                <input type="text" id="studentNo" maxlength="30" placeholder="e.g. 202312345">
+              </label>
+              <label class="field">Activity / assignment
+                <input type="text" id="activityNo" maxlength="60" placeholder="e.g. Activity No. 3">
+              </label>
+              <label class="field">Date
+                <input type="date" id="docDate">
+              </label>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="coverOn">
+              <span><strong>Add a cover page</strong> using the details above (with the CvSU header). The details you typed are sent to the server only to print them on the page, and they are erased with the file.</span>
+            </label>
+          </fieldset>
+
+          <!-- STEP 5 -->
+          <fieldset class="step" id="step5">
+            <legend><span class="num">5</span> Review the settings</legend>
+            <div class="summary" id="summaryBar" aria-live="polite">
+              <div class="chips" id="summaryChips"><span class="chip muted">Pick a template to see its settings</span></div>
+              <span class="badge-custom hidden" id="customBadge">Customized</span>
+            </div>
+            <details class="custom" id="customPanel">
+              <summary>Customize any setting <span class="sum-hint">(optional)</span></summary>
+              <div class="custom-body">
+                <h4>Page</h4>
+                <div class="grid4">
+                  <label class="field">Paper size
+                    <select id="paperSize"><option value="short">Short bond (8.5 × 11 in)</option><option value="a4">A4 (8.27 × 11.69 in)</option><option value="long">Long bond (8.5 × 13 in)</option></select>
+                  </label>
+                  <label class="field">Top margin (in)<input type="number" id="marginTop" min="0.5" max="3" step="0.05" value="1" inputmode="decimal"></label>
+                  <label class="field">Bottom margin (in)<input type="number" id="marginBottom" min="0.5" max="3" step="0.05" value="1" inputmode="decimal"></label>
+                  <label class="field">Left margin (in)<input type="number" id="marginLeft" min="0.5" max="3" step="0.05" value="1" inputmode="decimal"></label>
+                  <label class="field">Right margin (in)<input type="number" id="marginRight" min="0.5" max="3" step="0.05" value="1" inputmode="decimal"></label>
+                  <label class="field">Page numbers
+                    <select id="pageNumbers"><option value="none">None</option><option value="bottom-center">Bottom center</option><option value="bottom-right">Bottom right</option><option value="top-right">Top right</option></select>
+                  </label>
+                  <label class="field">CvSU header picture
+                    <select id="headerMode"><option value="none">None</option><option value="first">First page only</option><option value="all">Every page</option></select>
+                  </label>
+                </div>
+                <h4>Text</h4>
+                <div class="grid4">
+                  <label class="field">Font
+                    <select id="fontFamily"></select>
+                  </label>
+                  <label class="field">Font size (pt)<input type="number" id="fontSize" min="8" max="20" step="0.5" value="12" inputmode="decimal"></label>
+                  <label class="field">Line spacing
+                    <select id="lineSpacing"><option value="1">Single (1.0)</option><option value="1.15">1.15</option><option value="1.5">1.5</option><option value="2">Double (2.0)</option><option value="2.5">2.5</option><option value="3">Triple (3.0)</option></select>
+                  </label>
+                  <label class="field">Space after paragraph (pt)<input type="number" id="afterPt" min="0" max="24" step="1" value="0" inputmode="numeric"></label>
+                  <label class="field">Alignment
+                    <select id="textAlign"><option value="left">Left</option><option value="justify">Justified</option><option value="center">Center</option><option value="right">Right</option></select>
+                  </label>
+                  <label class="field">First-line indent
+                    <select id="indent"><option value="0">None</option><option value="0.5">0.5 in</option><option value="0.25">0.25 in</option><option value="1">1 in</option></select>
+                  </label>
+                  <label class="field">Headings
+                    <select id="headings"><option value="left">Bold, left</option><option value="center">Bold, centered</option><option value="center-caps">Bold, centered, ALL CAPS</option></select>
+                  </label>
+                  <label class="field">Citation style
+                    <select id="citationStyle"><option value="none">None</option><option value="apa">APA 7th</option><option value="mla">MLA 9th</option><option value="chicago">Chicago</option><option value="ieee">IEEE</option></select>
+                  </label>
+                </div>
+                <button type="button" class="btn ghost small" id="resetTemplate">Reset to template</button>
+              </div>
+            </details>
+          </fieldset>
+
+          <div id="message" class="message" role="status" aria-live="polite"></div>
+
+          <div class="actions" id="actions">
+            <button type="button" class="btn ghost only-mobile" id="jumpPreview">Preview</button>
+            <button type="submit" class="btn primary" id="submitBtn">Format my paper</button>
+            <button type="reset" class="btn ghost" id="resetBtn">Reset</button>
+          </div>
+
+          <section id="downloadSection" class="download hidden" aria-live="polite">
+            <h3>Your paper is ready</h3>
+            <p id="downloadMeta" class="hint"></p>
+            <a id="downloadLink" class="btn primary" href="#" download>Download</a>
+            <div class="countdown"><div class="bar"><div id="countdownBar" class="bar-fill"></div></div><p id="countdownText" class="hint"></p></div>
+            <div class="row">
+              <label class="check small"><input type="checkbox" id="autoDownload"><span>Download automatically next time</span></label>
+              <button type="button" class="btn ghost small" id="deleteNow">Delete now</button>
+            </div>
+          </section>
+        </form>
+
+        <aside class="preview" id="previewPanel" aria-label="Document preview">
+          <div class="pv-head">
+            <h3>Preview</h3>
+            <div class="pv-tools">
+              <div class="seg" role="radiogroup" aria-label="Preview view">
+                <label><input type="radio" name="pvMode" value="before"><span>Before</span></label>
+                <label><input type="radio" name="pvMode" value="after" checked><span>After</span></label>
+                <label><input type="radio" name="pvMode" value="both"><span>Both</span></label>
+              </div>
+              <div class="zoom" role="group" aria-label="Zoom">
+                <button type="button" class="icon-btn" id="zoomOut" aria-label="Zoom out">&minus;</button>
+                <button type="button" class="zoom-val" id="zoomFit" aria-label="Fit to width">100%</button>
+                <button type="button" class="icon-btn" id="zoomIn" aria-label="Zoom in">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="pv-source" id="pvSource" aria-live="polite">Showing sample text. Upload a file to see your own paper here.</p>
+          <p class="pv-pages" id="pvPages"></p>
+          <div class="pv-viewer" tabindex="0" aria-label="Page previews"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="privacy">
+    <div class="wrap">
+      <h2 class="reveal">Privacy and your files</h2>
+      <p class="lead reveal">Built so your paper does not hang around.</p>
+      <div class="cards3">
+        <article class="info reveal"><span class="badge">&#9201;</span><h3>Erased in two hours</h3><p>Every formatted file is deleted from the server two hours after it was made, or sooner when you press Delete now.</p></article>
+        <article class="info reveal"><span class="badge">&#128274;</span><h3>Private link only</h3><p>Your file sits behind a long random link that only your browser knows. Nothing is listed, searched or shared.</p></article>
+        <article class="info reveal"><span class="badge">&#9998;</span><h3>Your details stay yours</h3><p>Names and student numbers are used only if you turn on the cover page, and then only to print them on it.</p></article>
+        <article class="info reveal"><span class="badge">&#10003;</span><h3>Check before you submit</h3><p>Templates are starting points. Follow your adviser's or college's official manual, and review the file once in Word.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="gold-bar gold-bar-bottom"></div>
+<footer class="site-footer wrap">
+  <p>Cavite State University &middot; Don Severino delas Alas Campus, Indang, Cavite</p>
+  <p>A student project. Not an official CvSU service.</p>
+</footer>
+<script src="vendor/jszip.min.js"></script>
+<script src="textparse.js"></script>
+<script src="formatter.js"></script>
+<script src="templates.js"></script>
+<script src="preview.js"></script>
+<script src="retention.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
